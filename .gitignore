@@ -1,3 +1,5 @@
 .venv/
 /ft_ls
 compile_commands.json
+*.o
+*.d
