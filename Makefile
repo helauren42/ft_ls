@@ -1,14 +1,17 @@
 NAME = ft_ls
 
-SRC = src/main.c \
-	src/ft_ls.c \
-	src/set_opt.c
+SRC = src/ft_ls.c \
+	src/main.c \
+	src/path.c \
+	src/set_opt.c \
+	src/utils/string.c \
+	src/utils/utils.c
 
 INC = -I inc \
-	-I libft/inc \
+	-I libft \
 
-LFT =
-# LFT = -L libft -lft
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
 
 CC = cc
 CFLAGS =
@@ -16,19 +19,20 @@ CFLAGS =
 
 all: $(NAME)
 
-$(NAME):
-	# @make -C libft
-	@echo "\033[32mmaking ft_ls...\033[0m"
-	@$(CC) $(CFLAGS) -o $(NAME) $(SRC) $(INC) $(LFT)
+$(NAME): $(LIBFT)
+	@make -C libft
+	@$(CC) $(CFLAGS) -o $(NAME) $(SRC) $(INC) $(LIBFT)
 
-# clean:
-	# @make -C libft clean
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
 
-# fclean:
-# 	@make -C libft fclean
-# 	@echo "\033[33mremoving executable...\033[0m"
-# 	@/bin/rm -f $(NAME)
+clean:
+	@make -C libft clean
 
-# re: fclean all
+fclean:
+	@make -C libft fclean
+	@/bin/rm -f $(NAME)
 
-# .PHONY: all clean fclean re
+re: fclean all
+
+.PHONY: all clean fclean re
