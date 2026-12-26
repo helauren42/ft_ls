@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_LS
-# define FT_LS
+#ifndef FT_LS_H
+# define FT_LS_H
 
 # include "libft.h"
 # include "utils.h"
@@ -19,20 +19,20 @@
 
 typedef struct s_flags
 {
-	uint8_t one : 1;
-	uint8_t R : 1;
-	uint8_t a : 1;
-	uint8_t f : 1;
-	uint8_t g : 1;
-	uint8_t l : 1;
-	uint8_t r : 1;
-	uint8_t t : 1;
-	uint8_t u : 1;
-	uint8_t err : 1;
-}		t_flags;
+	uint8_t	one : 1;
+	uint8_t	c_r : 1;
+	uint8_t	a : 1;
+	uint8_t	f : 1;
+	uint8_t	g : 1;
+	uint8_t	l : 1;
+	uint8_t	r : 1;
+	uint8_t	t : 1;
+	uint8_t	u : 1;
+	uint8_t	err : 1;
+}			t_flags;
 
-t_flags	*set_opt(char **av);
+t_flags		*set_opt(char **av);
 
-char	**get_relative_paths(char **av);
+char		**get_relative_paths(char **av);
 
 #endif
