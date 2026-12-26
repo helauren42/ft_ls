@@ -15,7 +15,7 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 			vim.notify_once("c_formatter_42 not installed", vim.log.levels.WARN)
 			return
 		end
-		local out = vim.fn.system({ "c_formatter_42", ev.match })
+		local out = vim.fn.system({ root .. "/.venv/bin/python", root .. "/scripts/format.py", ev.match })
 		if vim.v.shell_error ~= 0 then
 			vim.notify(out, vim.log.levels.ERROR)
 		end
