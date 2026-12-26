@@ -1,9 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   set_opt.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/24 03:43:53 by helauren          #+#    #+#             */
+/*   Updated: 2026/12/26 03:06:12 by helauren         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_ls.h"
+#include "libft.h"
+#include <unistd.h>
 
-t_flags	setOpt(char **av)
+t_flags	*set_opt(char **raw)
 {
-	t_flags	flags;
+	t_flags	*flags;
 
-	flags = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	flags = ft_calloc(1, sizeof(t_flags));
+	for (int i = 0; raw[i]; i++)
+	{
+		for (int j = 0; raw[i][j]; j++)
+		{
+		}
+	}
 	return (flags);
 }
