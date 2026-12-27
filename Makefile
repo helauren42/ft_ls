@@ -2,8 +2,7 @@ NAME = ft_ls
 
 SRC = src/ft_ls.c \
 	src/main.c \
-	src/path.c \
-	src/set_opt.c
+	src/parse_args.c
 
 INC = -I inc \
 	-I libft/inc \
