@@ -6,17 +6,18 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:29:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/27 14:50:04 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/27 18:23:08 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ls.h"
 #include "libft.h"
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <unistd.h>
 
-static int	ignore_args_index(char **av)
+static int	get_ignore_args_index(char **av)
 {
 	int	i;
 
@@ -30,50 +31,93 @@ static int	ignore_args_index(char **av)
 	return (-1);
 }
 
-t_options	*set_opt(char **raw)
+static void	update_flag(t_options *flags, char c)
+{
+	if (c == '1')
+		flags->one = 1;
+	else if (c == 'R')
+		flags->c_r = 1;
+	else if (c == 'a')
+		flags->a = 1;
+	else if (c == 'f')
+		flags->f = 1;
+	else if (c == 'g')
+		flags->g = 1;
+	else if (c == 'l')
+		flags->l = 1;
+	else if (c == 'r')
+		flags->r = 1;
+	else if (c == 't')
+		flags->t = 1;
+	else if (c == 'u')
+		flags->u = 1;
+	else
+		flags->err = 1;
+}
+
+t_options	*set_options(char **raw)
 {
 	t_options	*flags;
+	int			i;
+	int			j;
+	int			ignore_args_index;
 
 	flags = ft_calloc(1, sizeof(t_options));
-	for (int i = 0; raw[i]; i++)
+	i = 0;
+	ignore_args_index = get_ignore_args_index(raw);
+	while (raw[i])
 	{
-		for (int j = 0; raw[i][j]; j++)
+		if (ignore_args_index >= 0 && i >= ignore_args_index)
+			break ;
+		j = 1;
+		while (raw[i][0] == '-' && raw[i][j])
 		{
+			update_flag(flags, raw[i][j]);
+			j++;
 		}
+		i++;
 	}
 	return (flags);
 }
 
-char	**paths_in_args(char **av)
+char	**get_relative_paths(char **args, const uint8_t reverse,
+		const uint8_t nosort)
 {
 	char	**paths;
-	int		is_path_arg;
+	int		ignore_args_index;
+	int		count;
 	int		i;
+	int		j;
+	char	*temp;
 
-	paths = NULL;
-	is_path_arg = ignore_args_index(av);
+	paths = malloc(sizeof(char *) * (ft_arr2d_len((void **)args) + 2));
+	if (!paths)
+		return (NULL);
+	ignore_args_index = get_ignore_args_index(args);
+	count = 0;
 	i = 0;
-	while (av[i])
+	while (args[i])
 	{
-		if ((is_path_arg >= 0 && i > is_path_arg) || av[i][0] != '-')
-			paths = (char **)ft_arr2d_append((void **)paths, av[i]);
+		if ((ignore_args_index >= 0 && i > ignore_args_index)
+			|| args[i][0] != '-')
+			paths[count++] = args[i];
 		i++;
 	}
-	return (paths);
-}
-
-char	**get_relative_paths(char **args)
-{
-	char			**ret;
-	unsigned int	lastIndex;
-
-	ret = paths_in_args(args);
-	if (!ret)
+	if (count == 0)
+		paths[count++] = ".";
+	paths[count] = NULL;
+	if (reverse && !nosort && count > 1)
 	{
-		ret = malloc(sizeof(char **) * 2);
-		ret[0] = ft_strdup(".");
-		ret[1] = NULL;
+		i = 0;
+		j = count - 1;
+		while (i < j)
+		{
+			temp = paths[i];
+			paths[i] = paths[j];
+			paths[j] = temp;
+			j--;
+			i++;
+		}
 	}
-	ret[ft_arr2d_len((void **)ret)] = NULL;
-	return (ret);
+	return (paths);
 }

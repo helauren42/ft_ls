@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/27 14:49:25 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/27 18:23:14 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,9 @@ typedef struct s_options
 	uint8_t	err : 1;
 }			t_options;
 
-t_options	*set_opt(char **raw);
+t_options	*set_options(char **raw);
 
-char		**get_relative_paths(char **args);
+char		**get_relative_paths(char **args, const uint8_t reverse,
+				const uint8_t nosort);
 
 #endif
