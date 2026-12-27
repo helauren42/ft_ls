@@ -71,7 +71,7 @@ char	**get_relative_paths(char **args)
 	if (!ret)
 	{
 		ret = malloc(sizeof(char **) * 2);
-		ret[0] = ft_strinit(".");
+		ret[0] = ft_strdup(".");
 		ret[1] = NULL;
 	}
 	ret[ft_arr2d_len((void **)ret)] = NULL;
