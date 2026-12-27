@@ -39,6 +39,8 @@ static void	update_flag(t_options *flags, char c)
 		flags->c_r = 1;
 	else if (c == 'a')
 		flags->a = 1;
+	else if (c == 'd')
+		flags->d = 1;
 	else if (c == 'f')
 		flags->f = 1;
 	else if (c == 'g')

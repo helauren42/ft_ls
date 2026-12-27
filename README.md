@@ -5,7 +5,7 @@ A reimplementation of `ls`.
 ## Usage
 
 ```sh
-./ft_ls [-1Rafglrtu] [--] [path ...]
+./ft_ls [-1Radfglrtu] [--] [path ...]
 ```
 
 With no path, it lists the current directory. Entries are sorted by name and
@@ -30,6 +30,7 @@ even if it starts with `-`.
 |---|---|
 | `-u` | Use access time instead of modification time (see below) |
 | `-f` | Don't sort, and show entries starting with `.` (turns on `-a`) |
+| `-d` | List directories themselves, not their contents |
 | `-g` | Long format like `-l`, but without the owner |
 | `-1` | One entry per line |
 
