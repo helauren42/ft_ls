@@ -6,13 +6,13 @@
 #    By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/27 07:10:40 by helauren          #+#    #+#              #
-#    Updated: 2026/12/27 07:19:12 by helauren         ###   ########.fr        #
+#    Updated: 2026/12/27 07:38:36 by helauren         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libft.a
 
-BIT = arr/ft_arr2d_len.c \
+ARR = arr/ft_arr.c \
 
 BIT = bit/ft_swapendian.c \
 	  bit/ft_swapnendian.c \
@@ -130,7 +130,7 @@ PRINTF = ft_printf/src/dispatch.c \
 	ft_printf/type/d_percent.c \
 	ft_printf/type/d_b.c \
 
-SRC = $(CHK) $(CNV) $(BIT) $(GET) $(LST) $(MEM) $(PUT) $(STR) $(PRINTF)
+SRC = $(ARR) $(BIT) $(CHK) $(CNV) $(GET) $(LST) $(MEM) $(PUT) $(STR) $(PRINTF)
 INC = inc
 OBJ = *.o
 
