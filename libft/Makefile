@@ -68,8 +68,7 @@ PUT = put/ft_putchar.c \
 	  put/ft_putstr_fd.c \
 	  put/ft_printmemory.c \
 
-STR = str/ft_initstr.c  \
-	  str/ft_strcat.c \
+STR = str/ft_strcat.c \
 	  str/ft_strccpy.c \
 	  str/ft_strcpy.c \
 	  str/ft_strchr.c \
@@ -78,6 +77,7 @@ STR = str/ft_initstr.c  \
 	  str/ft_strdel.c \
 	  str/ft_strdup.c \
 	  str/ft_strequ.c \
+		str/ft_strinit.c  \
 	  str/ft_striter.c \
 	  str/ft_striteri.c \
 	  str/ft_strjoin.c \

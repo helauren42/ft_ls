@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 07:07:14 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/27 07:26:07 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/27 07:34:28 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,6 +138,7 @@ char *ft_strcpy(char *dst, const char *src);
 void ft_strdel(char **as);
 char *ft_strdup(const char *src);
 int ft_strequ(char const *s1, char const *s2);
+char *ft_strinit(char *copy);
 void ft_striter(char *s, void (*f)(char *));
 void ft_striteri(char *s, void (*f)(unsigned int, char *));
 char *ft_strjoin(char const *s1, char const *s2);
