@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:43:53 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/26 03:06:12 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/27 06:54:13 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,13 @@
 #include "libft.h"
 #include <unistd.h>
 
-t_flags	*set_opt(char **raw)
-{
-	t_flags	*flags;
+t_options *set_opt(char **raw) {
+  t_options *flags;
 
-	flags = ft_calloc(1, sizeof(t_flags));
-	for (int i = 0; raw[i]; i++)
-	{
-		for (int j = 0; raw[i][j]; j++)
-		{
-		}
-	}
-	return (flags);
+  flags = ft_calloc(1, sizeof(t_flags));
+  for (int i = 0; raw[i]; i++) {
+    for (int j = 0; raw[i][j]; j++) {
+    }
+  }
+  return (flags);
 }

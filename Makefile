@@ -3,12 +3,10 @@ NAME = ft_ls
 SRC = src/ft_ls.c \
 	src/main.c \
 	src/path.c \
-	src/set_opt.c \
-	src/utils/string.c \
-	src/utils/utils.c
+	src/set_opt.c
 
 INC = -I inc \
-	-I libft \
+	-I libft/inc \
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
