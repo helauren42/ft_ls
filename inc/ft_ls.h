@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 18:03:09 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/29 19:43:03 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 # define FT_LS_H
 
 # include "libft.h"
+# include <stddef.h>
 # include <stdint.h>
+# include <sys/xattr.h>
 
 typedef struct s_options
 {
@@ -64,6 +66,7 @@ void			print_date(t_file a, t_options *options);
 void			print_type(t_file *a);
 
 // DEV
-void			dev_print_file(t_file *file) __attribute__((unused));
+void			dev_print_files(const t_file *file,
+					const size_t count) __attribute__((unused));
 
 #endif
