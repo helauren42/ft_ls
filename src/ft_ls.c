@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:44:04 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 17:10:36 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:40:47 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,20 @@
 #include "libft.h"
 #include <stddef.h>
 #include <sys/stat.h>
+#include <sys/types.h>
+
+static void	recur_if_dir(t_file file, t_options *options)
+{
+	char	**sub_dirs;
+
+	if (S_ISDIR(file.info.st_mode))
+	{
+		sub_dirs = get_sub_dirs(file.path);
+		if (sub_dirs)
+			ft_ls(options, sub_dirs);
+		ft_arr2d_free((void **)sub_dirs);
+	}
+}
 
 void	ft_ls(t_options *options, char **relative_path_names)
 {
@@ -21,24 +35,17 @@ void	ft_ls(t_options *options, char **relative_path_names)
 	t_file		*files;
 	size_t		count;
 	int			i;
-	char		**sub_dirs;
 
 	lstat(relative_path_names[0], &buf);
-	printf("buf: %ud\n", buf.st_mode);
-	printf("buf: %d\n", buf.st_mode);
 	files = get_files(relative_path_names, &count);
+	// sort
+	// print
 	if (options->c_r)
 	{
 		i = 0;
 		while (i < count)
 		{
-			if (S_ISDIR(files[i].info.st_mode))
-			{
-				sub_dirs = get_sub_dirs(files[i].path);
-				if (sub_dirs)
-					ft_ls(options, sub_dirs);
-				ft_arr2d_free((void **)sub_dirs);
-			}
+			recur_if_dir(files[i], options);
 			i++;
 		}
 	}
