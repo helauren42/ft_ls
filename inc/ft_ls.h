@@ -33,7 +33,6 @@ typedef struct s_options
 
 t_options	*set_options(char **raw);
 
-char		**get_relative_paths(char **args, const uint8_t reverse,
-				const uint8_t nosort);
+char		**get_relative_path_names(char **args);
 
 #endif

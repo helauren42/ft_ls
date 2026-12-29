@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:29:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/27 18:23:08 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/28 01:04:23 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,15 +82,12 @@ t_options	*set_options(char **raw)
 	return (flags);
 }
 
-char	**get_relative_paths(char **args, const uint8_t reverse,
-		const uint8_t nosort)
+char	**get_relative_path_names(char **args)
 {
 	char	**paths;
 	int		ignore_args_index;
 	int		count;
 	int		i;
-	int		j;
-	char	*temp;
 
 	paths = malloc(sizeof(char *) * (ft_arr2d_len((void **)args) + 2));
 	if (!paths)
@@ -108,18 +105,5 @@ char	**get_relative_paths(char **args, const uint8_t reverse,
 	if (count == 0)
 		paths[count++] = ".";
 	paths[count] = NULL;
-	if (reverse && !nosort && count > 1)
-	{
-		i = 0;
-		j = count - 1;
-		while (i < j)
-		{
-			temp = paths[i];
-			paths[i] = paths[j];
-			paths[j] = temp;
-			j--;
-			i++;
-		}
-	}
 	return (paths);
 }

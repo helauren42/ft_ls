@@ -16,11 +16,9 @@
 int	main(int ac, char **av)
 {
 	t_options	*options;
-	char		**relative_paths;
+	char		**relative_path_names;
 
 	options = set_options(&av[1]);
-	relative_paths = get_relative_paths(&av[1], options->r, options->f);
-	// for (int i = 0; relative_paths[i]; i++)
-	// 	printf("%s\n", relative_paths[i]);
+	relative_path_names = get_relative_path_names(&av[1]);
 	return (EXIT_SUCCESS);
 }
