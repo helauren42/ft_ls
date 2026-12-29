@@ -22,7 +22,7 @@ $(NAME): $(LIBFT) $(SRC) inc/ft_ls.h
 	@$(CC) $(CFLAGS) -o $(NAME) $(SRC) $(INC) $(LIBFT)
 
 $(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
+	@$(MAKE) -C $(LIBFT_DIR)
 
 clean:
 	@make -C libft clean
