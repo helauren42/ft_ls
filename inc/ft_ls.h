@@ -62,8 +62,8 @@ void			sort(t_file *files, const t_options *opts, const size_t count);
 void			merge_sort(t_file *files, const size_t count);
 
 // PRINT
-void			print_date(t_file a, t_options *options);
-void			print_type(t_file *a);
+void			print_file(t_file a);
+void			print_long(t_file a);
 
 // DEV
 void			dev_print_files(const t_file *file,

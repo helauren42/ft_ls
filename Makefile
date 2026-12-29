@@ -5,6 +5,7 @@ SRC = src/dev_print.c \
 	src/ft_ls.c \
 	src/main.c \
 	src/parse_args.c \
+	src/print/print_long.c \
 	src/sort/merge_sort.c \
 	src/sort/sort.c \
 
