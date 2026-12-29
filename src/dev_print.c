@@ -1,7 +1,10 @@
 #include "ft_ls.h"
+#include <grp.h>
+#include <pwd.h>
 #include <stdio.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
+#include <sys/types.h>
 #include <time.h>
 
 static void	dev_print_time(const char *label, const struct timespec t)
@@ -37,9 +40,11 @@ static void	dev_print_xattr(const char *path)
 
 static void	dev_print_file(const t_file file)
 {
-	struct stat	s;
+	struct stat		s;
+	struct group	*gr;
 
 	s = file.info;
+	gr = getgrgid(s.st_gid);
 	printf("name: %s\n", file.name);
 	printf("path: %s\n", file.path);
 	printf("  dev      %u,%u\n", major(s.st_dev), minor(s.st_dev));
@@ -47,7 +52,12 @@ static void	dev_print_file(const t_file file)
 	printf("  mode     %o\n", s.st_mode);
 	printf("  nlink    %lu\n", (unsigned long)s.st_nlink);
 	printf("  uid      %u\n", s.st_uid);
+	printf("  user from uid      %s\n", getpwuid(s.st_uid)->pw_name);
 	printf("  gid      %u\n", s.st_gid);
+	if (gr)
+		printf("  group from gid     %s\n", gr->gr_name);
+	else
+		printf("  group from gid     %u\n", s.st_gid);
 	printf("  rdev     %u,%u\n", major(s.st_rdev), minor(s.st_rdev));
 	printf("  size     %ld\n", (long)s.st_size);
 	printf("  blksize  %ld\n", (long)s.st_blksize);
