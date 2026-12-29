@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 17:19:08 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:03:09 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,15 @@ char			**get_relative_path_names(char **args);
 t_file			*get_files(char **relative_path_names, size_t *count);
 char			**get_sub_dirs(char *path);
 
+// SORT
+void			sort(t_file *files, const t_options *opts, const size_t count);
+void			merge_sort(t_file *files, const size_t count);
+
 // PRINT
 void			print_date(t_file a, t_options *options);
 void			print_type(t_file *a);
 
 // DEV
-void			dev_print_file(t_file *file);
+void			dev_print_file(t_file *file) __attribute__((unused));
 
 #endif

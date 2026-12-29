@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:44:04 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 17:40:47 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:50:04 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
-static void	recur_if_dir(t_file file, t_options *options)
+inline static void	recur_if_dir(t_file file, t_options *options)
 {
 	char	**sub_dirs;
 
