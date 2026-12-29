@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 00:20:13 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:19:08 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,8 @@ char			**get_sub_dirs(char *path);
 
 // PRINT
 void			print_type(t_file *a);
+
+// DEV
+void			dev_print_file(t_file *file);
 
 #endif

@@ -1,6 +1,7 @@
 NAME = ft_ls
 
-SRC = src/files.c \
+SRC = src/dev_print.c \
+	src/files.c \
 	src/ft_ls.c \
 	src/main.c \
 	src/parse_args.c
