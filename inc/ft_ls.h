@@ -56,6 +56,7 @@ t_file			*get_files(char **relative_path_names, size_t *count);
 char			**get_sub_dirs(char *path);
 
 // PRINT
+void			print_date(t_file a, t_options *options);
 void			print_type(t_file *a);
 
 // DEV
