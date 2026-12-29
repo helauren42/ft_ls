@@ -4,7 +4,9 @@ SRC = src/dev_print.c \
 	src/files.c \
 	src/ft_ls.c \
 	src/main.c \
-	src/parse_args.c
+	src/parse_args.c \
+	src/sort/merge_sort.c \
+	src/sort/sort.c \
 
 INC = -I inc \
 	-I libft/inc \

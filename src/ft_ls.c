@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:44:04 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 17:50:04 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:07:05 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	ft_ls(t_options *options, char **relative_path_names)
 
 	lstat(relative_path_names[0], &buf);
 	files = get_files(relative_path_names, &count);
-	// sort
+	sort(files, options, count);
 	// print
 	if (options->c_r)
 	{
