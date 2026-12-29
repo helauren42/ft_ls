@@ -16,7 +16,7 @@ CFLAGS =
 
 all: $(NAME)
 
-$(NAME): $(LIBFT)
+$(NAME): $(LIBFT) $(SRC) inc/ft_ls.h
 	@make -C libft
 	@$(CC) $(CFLAGS) -o $(NAME) $(SRC) $(INC) $(LIBFT)
 
