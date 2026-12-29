@@ -6,18 +6,29 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 01:39:45 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/28 02:02:59 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/28 23:45:27 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ls.h"
 #include <time.h>
 
-static void	print_date(t_file *a, t_options *flags)
-{
-	const time_t	t = flags->u ? a->info.st_atime : a->info.st_mtime;
+#define SIX_MONTHS 15778476
 
-	write(1, &ctime(&t)[4], 12);
+static void	print_date(t_file a, t_options *options)
+{
+	time_t	t;
+	time_t	now;
+	char	*s;
+
+	t = options->u ? a.info.st_atime : a.info.st_mtime;
+	now = time(NULL);
+	s = ctime(&t);
+	write(1, &s[4], 7);
+	if (t > now || t <= now - SIX_MONTHS)
+		write(1, &s[19], 5);
+	else
+		write(1, &s[11], 5);
 	ft_putchar(' ');
 }
 
