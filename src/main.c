@@ -6,12 +6,13 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:43:58 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/27 18:23:21 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/28 23:45:38 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ls.h"
 #include <stdlib.h>
+#include <sys/stat.h>
 
 int	main(int ac, char **av)
 {
@@ -20,5 +21,6 @@ int	main(int ac, char **av)
 
 	options = set_options(&av[1]);
 	relative_path_names = get_relative_path_names(&av[1]);
+	ft_ls(options, relative_path_names);
 	return (EXIT_SUCCESS);
 }
