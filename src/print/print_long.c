@@ -21,7 +21,9 @@ void	print_date(t_file file, t_options *options)
 	time_t	now;
 	char	*s;
 
-	t = options->u ? file.info.st_atime : file.info.st_mtime;
+	t = file.info.st_mtime;
+	if (options->u)
+		t = file.info.st_atime;
 	now = time(NULL);
 	s = ctime(&t);
 	write(1, &s[4], 7);
@@ -54,15 +56,19 @@ static void	print_type(t_file file)
 
 static void	print_permissions(t_file file)
 {
-	ft_putchar((file.info.st_mode & S_IRUSR) ? 'r' : '-');
-	ft_putchar((file.info.st_mode & S_IWUSR) ? 'w' : '-');
-	ft_putchar((file.info.st_mode & S_IXUSR) ? 'x' : '-');
-	ft_putchar((file.info.st_mode & S_IRGRP) ? 'r' : '-');
-	ft_putchar((file.info.st_mode & S_IWGRP) ? 'w' : '-');
-	ft_putchar((file.info.st_mode & S_IXGRP) ? 'x' : '-');
-	ft_putchar((file.info.st_mode & S_IROTH) ? 'r' : '-');
-	ft_putchar((file.info.st_mode & S_IWOTH) ? 'w' : '-');
-	ft_putchar((file.info.st_mode & S_IXOTH) ? 'x' : '-');
+	const char	*perms;
+	int			i;
+
+	perms = "rwxrwxrwx";
+	i = 0;
+	while (i < 9)
+	{
+		if (file.info.st_mode & (S_IRUSR >> i))
+			ft_putchar(perms[i]);
+		else
+			ft_putchar('-');
+		i++;
+	}
 	if (llistxattr(file.path, NULL, 0) > 0)
 		ft_putchar('@');
 	else
