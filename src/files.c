@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 16:51:28 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 02:33:47 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:34:28 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 #include <stddef.h>
 #include <stdio.h>
 
-static char	*get_file_name(char *path, int is_arg)
+static char	*get_file_name(char *path)
 {
 	char	*slash;
 
 	slash = ft_strrchr(path, '/');
-	if (is_arg || !slash)
+	if (!slash)
 		return (path);
 	return (slash + 1);
 }
@@ -33,7 +33,7 @@ static int	get_file(t_file *file, char *name, char *path)
 		perror(path);
 		return (0);
 	}
-	file->name = name;
+	file->name = get_file_name(path);
 	file->path = path;
 	return (1);
 }

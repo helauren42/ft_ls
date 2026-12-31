@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:35:57 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 20:12:31 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:35:36 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,5 +97,4 @@ void	print_long(const t_file *files, const size_t index, const size_t count,
 	print_permissions(files[index]);
 	print_metadata(files, index, count);
 	print_date(files[index], options);
-	ft_putchar('\n');
 }
