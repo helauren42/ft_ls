@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:35:57 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 14:51:30 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:12:31 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,10 +90,12 @@ static void	print_link(t_file a)
 	ft_printf(" -> %s", buf);
 }
 
-void	print_long(const t_file file, const t_options *options)
+void	print_long(const t_file *files, const size_t index, const size_t count,
+		const t_options *options)
 {
-	print_type(file);
-	print_permissions(file);
-	print_date(file, options);
+	print_type(files[index]);
+	print_permissions(files[index]);
+	print_metadata(files, index, count);
+	print_date(files[index], options);
 	ft_putchar('\n');
 }

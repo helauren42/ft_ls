@@ -8,7 +8,8 @@ SRC = src/dev_print.c \
 	src/print/print.c \
 	src/print/print_long.c \
 	src/sort/merge_sort.c \
-	src/sort/sort.c 
+	src/sort/sort.c \
+  src/print/print_metadata.c
 
 INC = -I inc \
 	-I libft/inc \

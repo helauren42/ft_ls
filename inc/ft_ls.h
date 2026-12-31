@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 15:50:06 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 19:49:21 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,10 @@ void			merge_sort(t_file *files, const size_t count);
 // PRINT
 void			print(const t_file *files, const size_t count,
 					const t_options *options);
-void			print_long(t_file a, const t_options *options);
+void			print_long(const t_file *files, const size_t index,
+					const size_t count, const t_options *options);
+void			print_metadata(const t_file *file, const size_t index,
+					const size_t count);
 
 // DEV
 void			dev_print_files(const t_file *file,

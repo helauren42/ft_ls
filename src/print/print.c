@@ -20,7 +20,7 @@ void	print(const t_file *files, const size_t count, const t_options *options)
 	i = 0;
 	while (i < count)
 	{
-		print_long(files[i], options);
+		print_long(files, i, count, options);
 		i++;
 	}
 }
