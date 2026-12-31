@@ -6,11 +6,12 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:35:57 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 02:35:55 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 14:51:30 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ls.h"
+#include <stdatomic.h>
 #include <time.h>
 
 #define SIX_MONTHS 15778476
@@ -54,25 +55,24 @@ static void	print_type(t_file file)
 		ft_putchar('?');
 }
 
+static char	get_perm(const atomic_bool has, const char c)
+{
+	if (has)
+		return (c);
+	return ('-');
+}
+
 static void	print_permissions(t_file file)
 {
-	const char	*perms;
-	int			i;
-
-	perms = "rwxrwxrwx";
-	i = 0;
-	while (i < 9)
-	{
-		if (file.info.st_mode & (S_IRUSR >> i))
-			ft_putchar(perms[i]);
-		else
-			ft_putchar('-');
-		i++;
-	}
-	if (llistxattr(file.path, NULL, 0) > 0)
-		ft_putchar('@');
-	else
-		ft_putchar(' ');
+	ft_putchar(get_perm((file.info.st_mode & S_IRUSR), 'r'));
+	ft_putchar(get_perm((file.info.st_mode & S_IWUSR), 'w'));
+	ft_putchar(get_perm((file.info.st_mode & S_IXUSR), 'x'));
+	ft_putchar(get_perm((file.info.st_mode & S_IRGRP), 'r'));
+	ft_putchar(get_perm((file.info.st_mode & S_IWGRP), 'w'));
+	ft_putchar(get_perm((file.info.st_mode & S_IXGRP), 'x'));
+	ft_putchar(get_perm((file.info.st_mode & S_IROTH), 'r'));
+	ft_putchar(get_perm((file.info.st_mode & S_IWOTH), 'w'));
+	ft_putchar(get_perm((file.info.st_mode & S_IXOTH), 'x'));
 }
 
 static void	print_link(t_file a)
@@ -92,5 +92,6 @@ static void	print_link(t_file a)
 void	print_long(const t_file file, const t_options *options)
 {
 	print_type(file);
+	print_permissions(file);
 	print_date(file, options);
 }
