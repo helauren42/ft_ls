@@ -80,7 +80,7 @@ static void	print_link(t_file a)
 	char	buf[2048];
 
 	ft_bzero(buf, 2048);
-	if (readlink(a.path, buf, 2047))
+	if (readlink(a.path, buf, 2047) == -1)
 	{
 		ft_putstr_fd("ft_ls: ", 2);
 		perror(a.path);
