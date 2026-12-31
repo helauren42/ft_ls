@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 02:01:10 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:36:44 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,17 @@
 
 typedef struct s_options
 {
-	uint8_t one : 1;
-	uint8_t c_r : 1;
-	uint8_t a : 1;
-	uint8_t d : 1;
-	uint8_t f : 1;
-	uint8_t g : 1;
-	uint8_t l : 1;
-	uint8_t r : 1;
-	uint8_t t : 1;
-	uint8_t u : 1;
-	uint8_t err : 1;
+	uint8_t		one : 1;
+	uint8_t		c_r : 1;
+	uint8_t		a : 1;
+	uint8_t		d : 1;
+	uint8_t		f : 1;
+	uint8_t		g : 1;
+	uint8_t		l : 1;
+	uint8_t		r : 1;
+	uint8_t		t : 1;
+	uint8_t		u : 1;
+	uint8_t		err : 1;
 }				t_options;
 
 enum			FILE_TYPE
@@ -62,8 +62,9 @@ void			sort(t_file *files, const t_options *opts, const size_t count);
 void			merge_sort(t_file *files, const size_t count);
 
 // PRINT
-void			print_file(t_file a);
-void			print_long(t_file a);
+void			print(const t_file *files, const size_t count,
+					const t_options *options);
+void			print_long(t_file a, const t_options *options);
 
 // DEV
 void			dev_print_files(const t_file *file,

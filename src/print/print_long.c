@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:35:57 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 01:40:17 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:35:55 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #define SIX_MONTHS 15778476
 
-void	print_date(t_file file, t_options *options)
+static void	print_date(const t_file file, const t_options *options)
 {
 	time_t	t;
 	time_t	now;
@@ -89,7 +89,8 @@ static void	print_link(t_file a)
 	ft_printf(" -> %s", buf);
 }
 
-void	print_long(t_file file)
+void	print_long(const t_file file, const t_options *options)
 {
 	print_type(file);
+	print_date(file, options);
 }

@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 16:51:28 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 18:12:05 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:33:47 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ t_file	*get_files(char **relative_path_names, size_t *count)
 			(*count)++;
 		i++;
 	}
-	dev_print_files(files, *count);
 	return (files);
 }
 
