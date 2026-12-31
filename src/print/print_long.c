@@ -73,6 +73,7 @@ static void	print_permissions(t_file file)
 	ft_putchar(get_perm((file.info.st_mode & S_IROTH), 'r'));
 	ft_putchar(get_perm((file.info.st_mode & S_IWOTH), 'w'));
 	ft_putchar(get_perm((file.info.st_mode & S_IXOTH), 'x'));
+	ft_putchar(' ');
 }
 
 static void	print_link(t_file a)
@@ -94,4 +95,5 @@ void	print_long(const t_file file, const t_options *options)
 	print_type(file);
 	print_permissions(file);
 	print_date(file, options);
+	ft_putchar('\n');
 }
