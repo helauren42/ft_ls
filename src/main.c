@@ -6,11 +6,12 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:43:58 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/28 23:45:38 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 19:56:37 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ls.h"
+#include <limits.h>
 #include <stdlib.h>
 #include <sys/stat.h>
 

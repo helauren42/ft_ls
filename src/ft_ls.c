@@ -6,12 +6,11 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 03:44:04 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 02:37:52 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 19:12:07 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ls.h"
-#include "libft.h"
 #include <stddef.h>
 #include <sys/stat.h>
 #include <sys/types.h>
