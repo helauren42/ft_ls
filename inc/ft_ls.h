@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 02:35:39 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/31 02:36:44 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 15:50:06 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,6 @@ typedef struct s_options
 	uint8_t		u : 1;
 	uint8_t		err : 1;
 }				t_options;
-
-enum			FILE_TYPE
-{
-	FILE_REGULAR,
-	FILE_DIRECTORY,
-	FILE_SYMLINK
-};
 
 typedef struct s_file
 {
