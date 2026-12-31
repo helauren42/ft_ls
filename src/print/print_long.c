@@ -6,7 +6,7 @@
 /*   By: helauren <helauren@student.42.berlin>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:35:57 by helauren          #+#    #+#             */
-/*   Updated: 2026/12/29 19:42:37 by helauren         ###   ########.fr       */
+/*   Updated: 2026/12/31 01:40:17 by helauren         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,20 @@ static void	print_permissions(t_file file)
 		ft_putchar('@');
 	else
 		ft_putchar(' ');
+}
+
+static void	print_link(t_file a)
+{
+	char	buf[2048];
+
+	ft_bzero(buf, 2048);
+	if (readlink(a.path, buf, 2047))
+	{
+		ft_putstr_fd("ft_ls: ", 2);
+		perror(a.path);
+		return ;
+	}
+	ft_printf(" -> %s", buf);
 }
 
 void	print_long(t_file file)
